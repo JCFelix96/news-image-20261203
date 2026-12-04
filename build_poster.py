@@ -6,6 +6,7 @@ word is spelled exactly as written. All facts verified against AP / AFP /
 Reuters / Copernicus / ITV reporting of 3 Dec 2026 (see news-sources.md).
 """
 import math
+import os
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1024, 1024
@@ -264,8 +265,14 @@ ff = font(SANS_R, 15)
 d.text((M + 16, 972), "Sources: AP  •  AFP / France 24  •  Reuters  •  Copernicus  •  ITV  —  All stories from Thursday 3 December 2026",
        font=ff, fill=GREY)
 
-out = "/home/hatch/workspace/goals/make-fun/hidden_files/entries/sum-up-3-dec/entry.png"
+# Portable output: prefer /output/entry.png (the competition runner's
+# location), creating /output when possible; otherwise save next to
+# this script.
+try:
+    os.makedirs("/output", exist_ok=True)
+    out = "/output/entry.png"
+except OSError:
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
 img.save(out, format="PNG", optimize=True)
 print("saved", out)
-import os
 print("bytes:", os.path.getsize(out))
